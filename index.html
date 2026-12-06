@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Ramo de Disculpas para Ti</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-start: #0f241d;
+      --bg-mid: #163329;
+      --bg-end: #0a1813;
+      --accent-glow: rgba(247, 214, 150, 0.14);
+      --text-main: #f7f3eb;
+      --text-sub: #c6d4cc;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 42%, var(--bg-mid) 0%, var(--bg-start) 58%, var(--bg-end) 100%);
+      color: var(--text-main);
+      transition: background 1.2s ease, color 0.8s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-poetic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Balanceo suave de brisa */
+    @keyframes gentleBreeze {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      35% { transform: rotate(0.9deg) translateY(-2px); }
+      70% { transform: rotate(-0.7deg) translateY(1px); }
+    }
+
+    .bouquet-sway {
+      transform-origin: 300px 580px;
+      animation: gentleBreeze 8s ease-in-out infinite;
+    }
+
+    @keyframes strongWind {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(3deg); }
+      45% { transform: rotate(-2.4deg); }
+      70% { transform: rotate(1.6deg); }
+      88% { transform: rotate(-0.8deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .bouquet-gust {
+      transform-origin: 300px 580px;
+      animation: strongWind 2.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Interacción de lirios sin saltos */
+    .flower-trigger {
+      cursor: pointer;
+      pointer-events: bounding-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flower-hover-layer {
+      transform-box: fill-box;
+      transform-origin: center center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .flower-trigger:hover .flower-hover-layer {
+      transform: scale(1.035);
+      filter: drop-shadow(0 0 14px rgba(255, 245, 220, 0.35));
+    }
+
+    .flower-trigger:active .flower-hover-layer {
+      transform: scale(0.99);
+    }
+
+    /* Capullos cerrados y florecimiento */
+    .bud-trigger {
+      cursor: pointer;
+      pointer-events: bounding-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bud-hover-layer {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .bud-trigger:hover .bud-hover-layer {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 12px rgba(220, 245, 200, 0.35));
+    }
+
+    .bud-closed {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .bud-bloomed {
+      transform-box: fill-box;
+      transform-origin: center center;
+      opacity: 0;
+      transform: scale(0.35);
+      pointer-events: none;
+      transition: opacity 0.75s ease 0.1s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    }
+
+    .bud-trigger.is-bloomed .bud-closed {
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+    }
+
+    .bud-trigger.is-bloomed .bud-bloomed {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    /* Lazo de satén */
+    .ribbon-trigger {
+      cursor: pointer;
+      pointer-events: bounding-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ribbon-hover-layer {
+      transform-box: fill-box;
+      transform-origin: center center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .ribbon-trigger:hover .ribbon-hover-layer {
+      transform: scale(1.03);
+      filter: drop-shadow(0 4px 14px rgba(244, 172, 183, 0.45));
+    }
+
+    /* Pétalos flotantes */
+    .falling-petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      will-change: transform, opacity;
+      animation: petalFall linear forwards;
+    }
+
+    @keyframes petalFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -20px, 0) rotate(0deg) scale(0.8);
+      }
+      12% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 80px), 105vh, 0) rotate(var(--spin, 420deg)) scale(1);
+      }
+    }
+
+    /* Luciérnagas */
+    .firefly {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 244, 190, 0.95) 0%, rgba(255, 224, 130, 0) 70%);
+      pointer-events: none;
+      z-index: 5;
+      animation: twinkleFirefly 5s ease-in-out infinite;
+    }
+
+    @keyframes twinkleFirefly {
+      0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.85); }
+      50% { opacity: 0.9; transform: translateY(-18px) scale(1.25); }
+    }
+
+    /* Textura de papel artesanal en modal */
+    .paper-card {
+      background-color: #fffdf9;
+      background-image:
+        radial-gradient(rgba(214, 188, 165, 0.14) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 250, 244, 0.96) 0%, rgba(250, 242, 232, 0.98) 100%);
+      background-size: 18px 18px, 100% 100%;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between px-4 py-5 sm:py-7 relative select-none">
+
+  <!-- Halo luminoso detrás del ramo para resaltar los lirios blancos -->
+  <div id="ambient-glow" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full pointer-events-none blur-3xl transition-all duration-1000" style="background: radial-gradient(circle, rgba(248, 226, 178, 0.18) 0%, rgba(164, 214, 188, 0.06) 55%, transparent 75%);"></div>
+
+  <!-- Contenedor de luciérnagas -->
+  <div id="fireflies-layer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+
+  <!-- ENCABEZADO -->
+  <header class="relative z-10 text-center max-w-xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-amber-200/25 shadow-sm mb-2.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+      <span id="discovered-badge" class="text-[11px] font-medium tracking-widest uppercase text-amber-100/90">
+        Notas leídas: 0 / 7
+      </span>
+    </div>
+
+    <h1 class="font-serif-display text-3xl sm:text-5xl font-bold tracking-tight text-[#faf6ee] drop-shadow-sm">
+      Lo Siento Mucho, de Corazón
+    </h1>
+    <p class="font-poetic italic text-lg sm:text-xl text-[#d4e2da] mt-1">
+      Toca cada lirio, abre los capullos o desata el lazo para leer lo que siento
+    </p>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DEL RAMO SVG -->
+  <main class="relative z-10 w-full max-w-[540px] flex flex-col items-center justify-center my-auto py-1">
+    <div class="w-full relative flex items-center justify-center">
+      <svg id="bouquet-svg" viewBox="0 0 600 650" class="w-full h-auto max-h-[65vh] drop-shadow-[0_24px_34px_rgba(0,0,0,0.45)] overflow-visible" role="img" aria-label="Ramo interactivo de disculpa con lirios blancos y rosados">
+        <defs>
+          <!-- Gradientes de envoltura de lino / arpillera crema -->
+          <linearGradient id="burlapBack" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f2e6d3" />
+            <stop offset="55%" stop-color="#e3d0b4" />
+            <stop offset="100%" stop-color="#cbb290" />
+          </linearGradient>
+
+          <linearGradient id="burlapFrontLeft" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#faf2e4" />
+            <stop offset="65%" stop-color="#ebd9be" />
+            <stop offset="100%" stop-color="#d2ba98" />
+          </linearGradient>
+
+          <linearGradient id="burlapFrontRight" x1="100%" y1="0%" x2="0%" y2="80%">
+            <stop offset="0%" stop-color="#f5ead8" />
+            <stop offset="65%" stop-color="#e2ceb0" />
+            <stop offset="100%" stop-color="#c6ac88" />
+          </linearGradient>
+
+          <!-- Gradientes de Lirio Blanco -->
+          <linearGradient id="whitePetalOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="72%" stop-color="#fbf9f3" />
+            <stop offset="100%" stop-color="#dce7c8" />
+          </linearGradient>
+
+          <linearGradient id="whitePetalInner" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="78%" stop-color="#fdfcf8" />
+            <stop offset="100%" stop-color="#e3edd0" />
+          </linearGradient>
+
+          <!-- Gradientes de Lirio Rosado -->
+          <linearGradient id="pinkPetalOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fbe4e8" />
+            <stop offset="52%" stop-color="#f3bec8" />
+            <stop offset="88%" stop-color="#e598a8" />
+            <stop offset="100%" stop-color="#d9dfba" />
+          </linearGradient>
+
+          <linearGradient id="pinkPetalInner" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff0f3" />
+            <stop offset="48%" stop-color="#f6c7d0" />
+            <stop offset="88%" stop-color="#ea9fb0" />
+            <stop offset="100%" stop-color="#dde3be" />
+          </linearGradient>
+
+          <!-- Gradientes de Follaje y Capullos -->
+          <linearGradient id="budGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d7e4b6" />
+            <stop offset="55%" stop-color="#a8c279" />
+            <stop offset="100%" stop-color="#76934c" />
+          </linearGradient>
+
+          <linearGradient id="budBlush" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3d6d8" />
+            <stop offset="55%" stop-color="#c3cc97" />
+            <stop offset="100%" stop-color="#7f9b55" />
+          </linearGradient>
+
+          <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5a7f56" />
+            <stop offset="100%" stop-color="#2e4a31" />
+          </linearGradient>
+
+          <linearGradient id="eucalyptusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9db9a5" />
+            <stop offset="100%" stop-color="#688974" />
+          </linearGradient>
+
+          <!-- Gradiente de Cinta de Satén Rosado -->
+          <linearGradient id="satinRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f4ccd2" />
+            <stop offset="45%" stop-color="#e3a5b0" />
+            <stop offset="100%" stop-color="#c9808e" />
+          </linearGradient>
+
+          <!-- Patrón sutil de trama de tela -->
+          <pattern id="linenWeave" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M 6 0 L 0 0 0 6" fill="none" stroke="#9e8260" stroke-width="0.45" stroke-opacity="0.22" />
+          </pattern>
+
+          <!-- Símbolo reutilizable: Lirio Blanco -->
+          <g id="lily-white-art">
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#whitePetalOuter)" stroke="#dfe4d2" stroke-width="1" />
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#whitePetalOuter)" stroke="#dfe4d2" stroke-width="1" transform="rotate(120)" />
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#whitePetalOuter)" stroke="#dfe4d2" stroke-width="1" transform="rotate(240)" />
+
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#whitePetalInner)" stroke="#e6eadb" stroke-width="1" transform="rotate(60)" />
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#whitePetalInner)" stroke="#e6eadb" stroke-width="1" transform="rotate(180)" />
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#whitePetalInner)" stroke="#e6eadb" stroke-width="1" transform="rotate(300)" />
+
+            <g stroke="#d5e2b8" stroke-width="1.3" stroke-linecap="round" opacity="0.85">
+              <line x1="0" y1="-8" x2="0" y2="-75" />
+              <line x1="0" y1="-8" x2="0" y2="-75" transform="rotate(60)" />
+              <line x1="0" y1="-8" x2="0" y2="-75" transform="rotate(120)" />
+              <line x1="0" y1="-8" x2="0" y2="-75" transform="rotate(180)" />
+              <line x1="0" y1="-8" x2="0" y2="-75" transform="rotate(240)" />
+              <line x1="0" y1="-8" x2="0" y2="-75" transform="rotate(300)" />
+            </g>
+
+            <g fill="#b5c78b" opacity="0.65">
+              <circle cx="-5" cy="-24" r="1.1" /><circle cx="5" cy="-26" r="1.1" />
+              <circle cx="-18" cy="14" r="1.1" /><circle cx="-24" cy="8" r="1.1" />
+              <circle cx="19" cy="13" r="1.1" /><circle cx="24" cy="7" r="1.1" />
+              <circle cx="-4" cy="25" r="1.1" /><circle cx="6" cy="23" r="1.1" />
+            </g>
+
+            <circle cx="0" cy="0" r="10" fill="#d9e6b8" opacity="0.8" />
+            <g stroke="#b7ca88" stroke-width="1.6" fill="none" stroke-linecap="round">
+              <path d="M0,0 Q-14,-22 -20,-34" />
+              <path d="M0,0 Q14,-24 18,-36" />
+              <path d="M0,0 Q-24,6 -34,14" />
+              <path d="M0,0 Q22,8 33,15" />
+              <path d="M0,0 Q-4,24 -6,36" />
+              <path d="M0,0 Q8,22 12,34" />
+            </g>
+            <g fill="#9e472a">
+              <ellipse cx="-21" cy="-35" rx="4.5" ry="2.3" transform="rotate(-35 -21 -35)" />
+              <ellipse cx="19" cy="-37" rx="4.5" ry="2.3" transform="rotate(30 19 -37)" />
+              <ellipse cx="-35" cy="15" rx="4.5" ry="2.3" transform="rotate(20 -35 15)" />
+              <ellipse cx="34" cy="16" rx="4.5" ry="2.3" transform="rotate(-22 34 16)" />
+              <ellipse cx="-6" cy="37" rx="4.5" ry="2.3" transform="rotate(80 -6 37)" />
+              <ellipse cx="13" cy="35" rx="4.5" ry="2.3" transform="rotate(-70 13 35)" />
+            </g>
+            <circle cx="0" cy="-2" r="3.4" fill="#89a856" />
+          </g>
+
+          <!-- Símbolo reutilizable: Lirio Rosado -->
+          <g id="lily-pink-art">
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#pinkPetalOuter)" stroke="#e2a6b3" stroke-width="1" />
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#pinkPetalOuter)" stroke="#e2a6b3" stroke-width="1" transform="rotate(120)" />
+            <path d="M0,0 C-22,-32 -28,-74 0,-106 C28,-74 22,-32 0,0 Z" fill="url(#pinkPetalOuter)" stroke="#e2a6b3" stroke-width="1" transform="rotate(240)" />
+
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#pinkPetalInner)" stroke="#eab4bf" stroke-width="1" transform="rotate(60)" />
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#pinkPetalInner)" stroke="#eab4bf" stroke-width="1" transform="rotate(180)" />
+            <path d="M0,0 C-26,-34 -32,-76 0,-102 C32,-76 26,-34 0,0 Z" fill="url(#pinkPetalInner)" stroke="#eab4bf" stroke-width="1" transform="rotate(300)" />
+
+            <g stroke="#d97b91" stroke-width="1.3" stroke-linecap="round" opacity="0.7">
+              <line x1="0" y1="-8" x2="0" y2="-74" />
+              <line x1="0" y1="-8" x2="0" y2="-74" transform="rotate(60)" />
+              <line x1="0" y1="-8" x2="0" y2="-74" transform="rotate(120)" />
+              <line x1="0" y1="-8" x2="0" y2="-74" transform="rotate(180)" />
+              <line x1="0" y1="-8" x2="0" y2="-74" transform="rotate(240)" />
+              <line x1="0" y1="-8" x2="0" y2="-74" transform="rotate(300)" />
+            </g>
+
+            <g fill="#9e3b53" opacity="0.65">
+              <circle cx="-5" cy="-24" r="1.2" /><circle cx="5" cy="-28" r="1.2" /><circle cx="0" cy="-35" r="1.1" />
+              <circle cx="-18" cy="14" r="1.2" /><circle cx="-25" cy="9" r="1.2" />
+              <circle cx="19" cy="13" r="1.2" /><circle cx="25" cy="8" r="1.2" />
+              <circle cx="-4" cy="25" r="1.2" /><circle cx="6" cy="24" r="1.2" />
+            </g>
+
+            <circle cx="0" cy="0" r="10" fill="#d9e0b5" opacity="0.85" />
+            <g stroke="#c6cf98" stroke-width="1.6" fill="none" stroke-linecap="round">
+              <path d="M0,0 Q-14,-22 -20,-34" />
+              <path d="M0,0 Q14,-24 18,-36" />
+              <path d="M0,0 Q-24,6 -34,14" />
+              <path d="M0,0 Q22,8 33,15" />
+              <path d="M0,0 Q-4,24 -6,36" />
+              <path d="M0,0 Q8,22 12,34" />
+            </g>
+            <g fill="#963d22">
+              <ellipse cx="-21" cy="-35" rx="4.5" ry="2.3" transform="rotate(-35 -21 -35)" />
+              <ellipse cx="19" cy="-37" rx="4.5" ry="2.3" transform="rotate(30 19 -37)" />
+              <ellipse cx="-35" cy="15" rx="4.5" ry="2.3" transform="rotate(20 -35 15)" />
+              <ellipse cx="34" cy="16" rx="4.5" ry="2.3" transform="rotate(-22 34 16)" />
+              <ellipse cx="-6" cy="37" rx="4.5" ry="2.3" transform="rotate(80 -6 37)" />
+              <ellipse cx="13" cy="35" rx="4.5" ry="2.3" transform="rotate(-70 13 35)" />
+            </g>
+            <circle cx="0" cy="-2" r="3.4" fill="#95ae62" />
+          </g>
+        </defs>
+
+        <!-- TALLOS INFERIORES -->
+        <g id="stems-group" stroke-linecap="round">
+          <line x1="286" y1="430" x2="262" y2="615" stroke="#4d6e44" stroke-width="6.5" />
+          <line x1="294" y1="430" x2="282" y2="625" stroke="#5b8050" stroke-width="7" />
+          <line x1="302" y1="430" x2="302" y2="628" stroke="#44633c" stroke-width="6.5" />
+          <line x1="310" y1="430" x2="322" y2="622" stroke="#5a7e4f" stroke-width="7" />
+          <line x1="318" y1="430" x2="342" y2="612" stroke="#496840" stroke-width="6" />
+          <line x1="298" y1="430" x2="272" y2="605" stroke="#688d5d" stroke-width="5" />
+          <line x1="306" y1="430" x2="332" y2="604" stroke="#628657" stroke-width="5" />
+        </g>
+
+        <!-- GRUPO PRINCIPAL DEL RAMO -->
+        <g id="bouquet-main" class="bouquet-sway">
+
+          <!-- ENVOLTURA DE TELA TRASERA -->
+          <path d="M125,275 Q300,195 475,275 L350,455 L250,455 Z" fill="url(#burlapBack)" stroke="#cbb290" stroke-width="1.5" />
+          <path d="M125,275 Q300,195 475,275 L350,455 L250,455 Z" fill="url(#linenWeave)" />
+
+          <!-- FOLLAJE DE FONDO -->
+          <g id="foliage-layer">
+            <path d="M220,300 Q150,245 110,185" stroke="#6a8a75" stroke-width="3" fill="none" />
+            <ellipse cx="165" cy="252" rx="14" ry="11" transform="rotate(-25 165 252)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="145" cy="232" rx="13" ry="10" transform="rotate(20 145 232)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="128" cy="208" rx="12" ry="9" transform="rotate(-30 128 208)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="114" cy="186" rx="10" ry="8" transform="rotate(15 114 186)" fill="url(#eucalyptusGrad)" />
+
+            <path d="M385,295 Q450,235 492,175" stroke="#6a8a75" stroke-width="3" fill="none" />
+            <ellipse cx="428" cy="250" rx="14" ry="11" transform="rotate(25 428 250)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="452" cy="226" rx="13" ry="10" transform="rotate(-20 452 226)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="472" cy="200" rx="12" ry="9" transform="rotate(25 472 200)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="488" cy="176" rx="10" ry="8" transform="rotate(-15 488 176)" fill="url(#eucalyptusGrad)" />
+
+            <path d="M275,240 Q262,155 245,95" stroke="#688873" stroke-width="2.5" fill="none" />
+            <ellipse cx="264" cy="178" rx="12" ry="9" transform="rotate(-20 264 178)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="256" cy="142" rx="11" ry="8" transform="rotate(25 256 142)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="247" cy="106" rx="10" ry="7" transform="rotate(-18 247 106)" fill="url(#eucalyptusGrad)" />
+
+            <path d="M335,240 Q355,155 375,98" stroke="#688873" stroke-width="2.5" fill="none" />
+            <ellipse cx="348" cy="176" rx="12" ry="9" transform="rotate(22 348 176)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="360" cy="140" rx="11" ry="8" transform="rotate(-24 360 140)" fill="url(#eucalyptusGrad)" />
+            <ellipse cx="372" cy="106" rx="10" ry="7" transform="rotate(18 372 106)" fill="url(#eucalyptusGrad)" />
+
+            <path d="M235,345 C185,320 140,322 105,342 C145,356 190,356 235,345 Z" fill="url(#leafDark)" />
+            <path d="M365,345 C415,320 460,322 495,342 C455,356 410,356 365,345 Z" fill="url(#leafDark)" />
+            <path d="M255,250 C225,195 215,150 225,112 C246,152 256,198 255,250 Z" fill="url(#leafDark)" />
+            <path d="M345,250 C375,195 385,150 375,112 C354,152 344,198 345,250 Z" fill="url(#leafDark)" />
+            <path d="M295,235 C288,175 294,132 308,98 C316,136 310,180 295,235 Z" fill="#466944" />
+
+            <g fill="#f7f5ed" stroke="#d2c8a8" stroke-width="0.7">
+              <circle cx="212" cy="212" r="4.5" /><circle cx="222" cy="204" r="4" /><circle cx="204" cy="202" r="3.8" />
+              <circle cx="388" cy="210" r="4.5" /><circle cx="398" cy="202" r="4" /><circle cx="380" cy="200" r="3.8" />
+              <circle cx="176" cy="285" r="4.2" /><circle cx="185" cy="276" r="3.8" />
+              <circle cx="424" cy="284" r="4.2" /><circle cx="415" cy="275" r="3.8" />
+              <circle cx="298" cy="262" r="4.2" /><circle cx="308" cy="255" r="3.8" />
+            </g>
+          </g>
+
+          <!-- CAPULLO 1 (IZQUIERDA) -->
+          <g transform="translate(178, 175) rotate(-28)">
+            <g id="bud-0" class="bud-trigger" data-id="5">
+              <g class="bud-hover-layer">
+                <circle cx="0" cy="-35" r="42" fill="transparent" />
+                <g class="bud-closed">
+                  <path d="M0,12 C-15,-12 -14,-52 0,-74 C14,-52 15,-12 0,12 Z" fill="url(#budGreen)" stroke="#7c9852" stroke-width="1.2" />
+                  <path d="M-2,10 C-11,-14 -8,-48 0,-72" fill="none" stroke="#eef5db" stroke-width="1.2" opacity="0.8" />
+                  <path d="M2,10 C11,-14 8,-48 0,-72" fill="none" stroke="#6b8744" stroke-width="1" opacity="0.7" />
+                </g>
+                <g class="bud-bloomed" transform="scale(0.68)">
+                  <use href="#lily-white-art" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- CAPULLO 2 (DERECHA) -->
+          <g transform="translate(422, 178) rotate(28)">
+            <g id="bud-1" class="bud-trigger" data-id="6">
+              <g class="bud-hover-layer">
+                <circle cx="0" cy="-35" r="42" fill="transparent" />
+                <g class="bud-closed">
+                  <path d="M0,12 C-15,-12 -14,-52 0,-74 C14,-52 15,-12 0,12 Z" fill="url(#budBlush)" stroke="#849b5c" stroke-width="1.2" />
+                  <path d="M-2,10 C-11,-14 -8,-48 0,-72" fill="none" stroke="#fae6e8" stroke-width="1.2" opacity="0.85" />
+                  <path d="M2,10 C11,-14 8,-48 0,-72" fill="none" stroke="#758f4d" stroke-width="1" opacity="0.7" />
+                </g>
+                <g class="bud-bloomed" transform="scale(0.68)">
+                  <use href="#lily-pink-art" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- LIRIO 1: SUPERIOR CENTRAL (BLANCO) -->
+          <g transform="translate(300, 175) rotate(-5) scale(0.95)">
+            <g class="flower-trigger" data-id="0">
+              <g class="flower-hover-layer">
+                <circle cx="0" cy="0" r="88" fill="transparent" />
+                <use href="#lily-white-art" />
+              </g>
+            </g>
+          </g>
+
+          <!-- LIRIO 2: MEDIO IZQUIERDO (BLANCO) -->
+          <g transform="translate(182, 278) rotate(-24) scale(0.92)">
+            <g class="flower-trigger" data-id="1">
+              <g class="flower-hover-layer">
+                <circle cx="0" cy="0" r="88" fill="transparent" />
+                <use href="#lily-white-art" />
+              </g>
+            </g>
+          </g>
+
+          <!-- LIRIO 3: MEDIO DERECHO (ROSADO) -->
+          <g transform="translate(415, 275) rotate(22) scale(0.93)">
+            <g class="flower-trigger" data-id="2">
+              <g class="flower-hover-layer">
+                <circle cx="0" cy="0" r="88" fill="transparent" />
+                <use href="#lily-pink-art" />
+              </g>
+            </g>
+          </g>
+
+          <!-- LIRIO 4: PRIMER PLANO IZQUIERDO (ROSADO) -->
+          <g transform="translate(242, 336) rotate(-12) scale(1.02)">
+            <g class="flower-trigger" data-id="3">
+              <g class="flower-hover-layer">
+                <circle cx="0" cy="0" r="90" fill="transparent" />
+                <use href="#lily-pink-art" />
+              </g>
+            </g>
+          </g>
+
+          <!-- LIRIO 5: PRIMER PLANO DERECHO (BLANCO) -->
+          <g transform="translate(352, 338) rotate(14) scale(1.05)">
+            <g class="flower-trigger" data-id="4">
+              <g class="flower-hover-layer">
+                <circle cx="0" cy="0" r="90" fill="transparent" />
+                <use href="#lily-white-art" />
+              </g>
+            </g>
+          </g>
+
+          <!-- PLIEGUES FRONTALES DE LA ENVOLTURA -->
+          <g id="front-wrap">
+            <path d="M128,280 Q215,375 315,442 L262,462 Q180,395 128,280 Z" fill="url(#burlapFrontLeft)" stroke="#cdb593" stroke-width="1.3" />
+            <path d="M128,280 Q215,375 315,442 L262,462 Q180,395 128,280 Z" fill="url(#linenWeave)" />
+
+            <path d="M472,280 Q385,375 285,442 L338,462 Q420,395 472,280 Z" fill="url(#burlapFrontRight)" stroke="#c5ab87" stroke-width="1.3" />
+            <path d="M472,280 Q385,375 285,442 L338,462 Q420,395 472,280 Z" fill="url(#linenWeave)" />
+
+            <path d="M254,436 L346,436 L340,472 L260,472 Z" fill="#dfd0b8" stroke="#bfa582" stroke-width="1.2" />
+          </g>
+
+          <!-- LAZO DE SATÉN ROSADO -->
+          <g id="satin-bow" class="ribbon-trigger" data-id="ribbon">
+            <g class="ribbon-hover-layer">
+              <rect x="210" y="425" width="180" height="145" fill="transparent" />
+
+              <path d="M292,456 Q268,512 248,564 L268,568 Q284,518 298,462 Z" fill="url(#satinRibbon)" stroke="#bd7483" stroke-width="1" />
+              <path d="M308,456 Q332,512 352,564 L332,568 Q316,518 302,462 Z" fill="url(#satinRibbon)" stroke="#bd7483" stroke-width="1" />
+
+              <rect x="256" y="444" width="88" height="16" rx="7" fill="url(#satinRibbon)" stroke="#bd7483" stroke-width="1" />
+
+              <path d="M294,452 C245,422 218,450 236,474 C250,492 282,472 296,458 Z" fill="url(#satinRibbon)" stroke="#bd7483" stroke-width="1.1" />
+              <path d="M286,454 C256,438 242,454 252,466 C262,476 280,464 288,457 Z" fill="#c77d8c" opacity="0.45" />
+
+              <path d="M306,452 C355,422 382,450 364,474 C350,492 318,472 304,458 Z" fill="url(#satinRibbon)" stroke="#bd7483" stroke-width="1.1" />
+              <path d="M314,454 C344,438 358,454 348,466 C338,476 320,464 312,457 Z" fill="#c77d8c" opacity="0.45" />
+
+              <rect x="290" y="442" width="20" height="22" rx="6" fill="#e6a6b2" stroke="#bd7483" stroke-width="1.1" />
+            </g>
+          </g>
+
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <!-- CONTROLES INFERIORES -->
+  <footer class="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-1">
+    <button id="breeze-btn" class="px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 text-[#f7f3eb] text-xs sm:text-sm font-medium shadow-sm transition-all duration-300 flex items-center gap-1.5 active:scale-95">
+      <span>🍃</span> Soplar brisa
+    </button>
+
+    <button id="dedication-btn" class="px-4 py-2 rounded-full bg-rose-400/25 hover:bg-rose-400/35 backdrop-blur-md border border-rose-200/35 text-rose-100 text-xs sm:text-sm font-medium shadow-sm transition-all duration-300 flex items-center gap-1.5 active:scale-95">
+      <span>🎀</span> Leer disculpa
+    </button>
+
+    <button id="mood-btn" class="px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/20 text-[#f7f3eb] text-xs sm:text-sm font-medium shadow-sm transition-all duration-300 flex items-center gap-1.5 active:scale-95">
+      <span id="mood-icon">🌿</span> <span id="mood-label">Jardín esmeralda</span>
+    </button>
+  </footer>
+
+  <!-- MODAL DE TARJETA BOTÁNICA / DISCULPA -->
+  <div id="card-modal" class="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="card-box" class="paper-card w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-stone-200/90 text-center transform scale-95 transition-all duration-300 relative text-[#3a332c]">
+      <div class="w-12 h-1 bg-rose-300/70 rounded-full mx-auto mb-4"></div>
+
+      <span id="card-tag" class="inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-500 bg-rose-50 px-3 py-1 rounded-full border border-rose-200/70 mb-3">
+        Lirio Blanco
+      </span>
+
+      <h2 id="card-title" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#3a332c] mb-3">
+        Lo Siento de Verdad
+      </h2>
+
+      <div id="card-message-view">
+        <p id="card-message" class="font-poetic italic text-xl sm:text-2xl text-[#5a5046] leading-relaxed px-1">
+          "Me duele haberte fallado y quiero que sepas que reconozco mi error sin excusas."
+        </p>
+      </div>
+
+      <!-- Editor opcional para personalizar la disculpa del lazo -->
+      <div id="card-edit-view" class="hidden mt-2">
+        <textarea id="custom-dedication-input" rows="3" class="w-full rounded-2xl border border-rose-200 bg-white/90 p-3 font-poetic text-xl text-[#3a332c] focus:outline-none focus:ring-2 focus:ring-rose-300" placeholder="Escribe aquí tu mensaje personal de disculpa..."></textarea>
+        <div class="flex justify-end gap-2 mt-2">
+          <button id="cancel-edit-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-stone-500 hover:bg-stone-100">Cancelar</button>
+          <button id="save-edit-btn" class="px-4 py-1.5 rounded-xl text-xs font-medium bg-rose-500 text-white hover:bg-rose-600 shadow-sm">Guardar mensaje</button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <button id="edit-dedication-btn" class="hidden w-full sm:w-auto px-4 py-2.5 rounded-2xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-medium transition-colors">
+          ✏️ Personalizar disculpa
+        </button>
+        <button id="close-modal-btn" class="w-full sm:w-auto flex-1 py-2.5 px-6 rounded-2xl bg-[#3a332c] hover:bg-[#2a241f] text-[#fdfbf7] text-sm font-medium shadow-md transition-all active:scale-95">
+          Volver al ramo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lilyData = {
+      0: {
+        tag: "Nota 1 · Reconocimiento",
+        title: "Me Equivoqué",
+        message: "Reconozco que no estuve a la altura y me pesa mucho haberte lastimado. No quiero justificarme, solo pedirte perdón con honestidad.",
+        petalColor: "#ffffff"
+      },
+      1: {
+        tag: "Nota 2 · Arrepentimiento",
+        title: "Si Pudiera Retroceder",
+        message: "Dar la vuelta atrás no es posible, pero sí aprender de este tropiezo para cuidar mejor tus palabras, tu tiempo y tu corazón.",
+        petalColor: "#fdfcf6"
+      },
+      2: {
+        tag: "Nota 3 · Empatía",
+        title: "Entiendo Tu Dolor",
+        message: "Sé que mis acciones pesaron y que no merecías sentirte así. Tu sentir importa, y hoy me detengo a escucharlo de verdad.",
+        petalColor: "#f6c5cf"
+      },
+      3: {
+        tag: "Nota 4 · Humildad",
+        title: "Sin Excusas",
+        message: "A veces el orgullo o la prisa hacen que uno diga o haga cosas que luego lamenta. Hoy dejo todo eso a un lado y te digo: lo siento.",
+        petalColor: "#f3b6c3"
+      },
+      4: {
+        tag: "Nota 5 · Paciencia",
+        title: "Respeto Tu Ritmo",
+        message: "Sé que una disculpa no borra lo ocurrido de un instante a otro. Tómate el espacio que necesites; no te presiono, solo te pido perdón.",
+        petalColor: "#ffffff"
+      },
+      5: {
+        tag: "Capullo 1 · Cambio Real",
+        title: "Una Promesa Honesta",
+        message: "Las disculpas toman fuerza cuando se acompañan de hechos. Quiero demostrar con calma y constancia que de verdad quiero hacer las cosas bien.",
+        petalColor: "#f9f7ef"
+      },
+      6: {
+        tag: "Capullo 2 · Aprecio",
+        title: "Lo Que Significas",
+        message: "Me arrepiento porque me importa mucho lo que compartimos y me duele haber puesto en duda lo valioso que eres para mí.",
+        petalColor: "#f7cad4"
+      }
+    };
+
+    let dedicationTitle = "Perdóname, Por Favor";
+    let dedicationMessage = "Te entrego este ramo como un gesto sincero de arrepentimiento. Lamento profundamente haberte fallado y espero de corazón que algún día podamos sanar esto.";
+
+    const discovered = new Set();
+    let currentMood = 0;
+
+    const moods = [
+      {
+        name: "Jardín esmeralda",
+        icon: "🌿",
+        bgStart: "#0f241d",
+        bgMid: "#163329",
+        bgEnd: "#0a1813",
+        glow: "radial-gradient(circle, rgba(248, 226, 178, 0.18) 0%, rgba(164, 214, 188, 0.06) 55%, transparent 75%)",
+        fireflies: false
+      },
+      {
+        name: "Atardecer ciruela",
+        icon: "🌅",
+        bgStart: "#261522",
+        bgMid: "#3b2033",
+        bgEnd: "#170c14",
+        glow: "radial-gradient(circle, rgba(252, 205, 178, 0.2) 0%, rgba(224, 152, 175, 0.08) 55%, transparent 75%)",
+        fireflies: false
+      },
+      {
+        name: "Noche estrellada",
+        icon: "✨",
+        bgStart: "#101829",
+        bgMid: "#192640",
+        bgEnd: "#090e18",
+        glow: "radial-gradient(circle, rgba(255, 240, 195, 0.18) 0%, rgba(145, 180, 235, 0.07) 55%, transparent 75%)",
+        fireflies: true
+      }
+    ];
+
+    function playChime(baseFreq = 523.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [baseFreq, baseFreq * 1.25, baseFreq * 1.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.07);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + i * 0.07 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.07 + 0.7);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.07);
+          osc.stop(ctx.currentTime + i * 0.07 + 0.72);
+        });
+      } catch (e) {}
+    }
+
+    function spawnPetals(count = 14, customColor = null) {
+      const palette = customColor ? [customColor] : ["#ffffff", "#fbf6ee", "#f6c7d1", "#f2b3c1"];
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement("div");
+        petal.className = "falling-petal";
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const startX = Math.random() * window.innerWidth;
+        const driftX = (Math.random() - 0.5) * 220;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (260 + Math.random() * 340);
+        const duration = 3.8 + Math.random() * 3.2;
+        const delay = Math.random() * 0.5;
+        const size = 14 + Math.random() * 10;
+
+        petal.style.left = `${startX}px`;
+        petal.style.top = `-24px`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.45}px`;
+        petal.style.setProperty("--drift-x", `${driftX}px`);
+        petal.style.setProperty("--spin", `${spin}deg`);
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+
+        petal.innerHTML = `
+          <svg viewBox="0 0 24 36" class="w-full h-full drop-shadow-sm">
+            <path d="M12,0 C2,10 2,26 12,36 C22,26 22,10 12,0 Z" fill="${color}" opacity="0.92"/>
+          </svg>
+        `;
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), (duration + delay) * 1000 + 200);
+      }
+    }
+
+    function openCard({ tag, title, message, isDedication = false }) {
+      const modal = document.getElementById("card-modal");
+      const box = document.getElementById("card-box");
+      const editBtn = document.getElementById("edit-dedication-btn");
+
+      document.getElementById("card-tag").textContent = tag;
+      document.getElementById("card-title").textContent = title;
+      document.getElementById("card-message").textContent = `"${message}"`;
+
+      document.getElementById("card-message-view").classList.remove("hidden");
+      document.getElementById("card-edit-view").classList.add("hidden");
+
+      if (isDedication) {
+        editBtn.classList.remove("hidden");
+      } else {
+        editBtn.classList.add("hidden");
+      }
+
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      box.classList.remove("scale-95");
+      box.classList.add("scale-100");
+    }
+
+    function closeCard() {
+      const modal = document.getElementById("card-modal");
+      const box = document.getElementById("card-box");
+      box.classList.remove("scale-100");
+      box.classList.add("scale-95");
+      modal.classList.add("opacity-0", "pointer-events-none");
+    }
+
+    function registerDiscovery(id) {
+      discovered.add(Number(id));
+      document.getElementById("discovered-badge").textContent = `Notas leídas: ${discovered.size} / 7`;
+    }
+
+    document.querySelectorAll(".flower-trigger").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(el.getAttribute("data-id"));
+        const info = lilyData[id];
+        if (!info) return;
+
+        registerDiscovery(id);
+        playChime(440 + id * 45);
+        spawnPetals(10, info.petalColor);
+        openCard({
+          tag: info.tag,
+          title: info.title,
+          message: info.message,
+          isDedication: false
+        });
+      });
+    });
+
+    document.querySelectorAll(".bud-trigger").forEach((bud) => {
+      bud.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = Number(bud.getAttribute("data-id"));
+        const info = lilyData[id];
+        const wasBloomed = bud.classList.contains("is-bloomed");
+
+        if (!wasBloomed) {
+          bud.classList.add("is-bloomed");
+          playChime(659.25);
+          spawnPetals(16, info.petalColor);
+        } else {
+          playChime(587.33);
+          spawnPetals(8, info.petalColor);
+        }
+
+        registerDiscovery(id);
+        setTimeout(() => {
+          openCard({
+            tag: info.tag,
+            title: info.title,
+            message: info.message,
+            isDedication: false
+          });
+        }, wasBloomed ? 80 : 320);
+      });
+    });
+
+    function openDedicationCard() {
+      playChime(523.25);
+      spawnPetals(14);
+      openCard({
+        tag: "🎀 Carta de Disculpa",
+        title: dedicationTitle,
+        message: dedicationMessage,
+        isDedication: true
+      });
+    }
+
+    document.getElementById("satin-bow").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDedicationCard();
+    });
+
+    document.getElementById("dedication-btn").addEventListener("click", openDedicationCard);
+
+    document.getElementById("breeze-btn").addEventListener("click", () => {
+      const bouquet = document.getElementById("bouquet-main");
+      bouquet.classList.remove("bouquet-gust");
+      void bouquet.offsetWidth;
+      bouquet.classList.add("bouquet-gust");
+      playChime(392);
+      spawnPetals(22);
+    });
+
+    function renderFireflies(active) {
+      const layer = document.getElementById("fireflies-layer");
+      layer.innerHTML = "";
+      if (!active) return;
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement("div");
+        dot.className = "firefly";
+        const size = 5 + Math.random() * 7;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        dot.style.animationDuration = `${4 + Math.random() * 4}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    document.getElementById("mood-btn").addEventListener("click", () => {
+      currentMood = (currentMood + 1) % moods.length;
+      const m = moods[currentMood];
+      document.documentElement.style.setProperty("--bg-start", m.bgStart);
+      document.documentElement.style.setProperty("--bg-mid", m.bgMid);
+      document.documentElement.style.setProperty("--bg-end", m.bgEnd);
+      document.getElementById("ambient-glow").style.background = m.glow;
+      document.getElementById("mood-icon").textContent = m.icon;
+      document.getElementById("mood-label").textContent = m.name;
+      renderFireflies(m.fireflies);
+    });
+
+    document.getElementById("edit-dedication-btn").addEventListener("click", () => {
+      document.getElementById("card-message-view").classList.add("hidden");
+      document.getElementById("card-edit-view").classList.remove("hidden");
+      const input = document.getElementById("custom-dedication-input");
+      input.value = dedicationMessage;
+      input.focus();
+    });
+
+    document.getElementById("cancel-edit-btn").addEventListener("click", () => {
+      document.getElementById("card-edit-view").classList.add("hidden");
+      document.getElementById("card-message-view").classList.remove("hidden");
+    });
+
+    document.getElementById("save-edit-btn").addEventListener("click", () => {
+      const val = document.getElementById("custom-dedication-input").value.trim();
+      if (val) {
+        dedicationMessage = val;
+        document.getElementById("card-message").textContent = `"${dedicationMessage}"`;
+      }
+      document.getElementById("card-edit-view").classList.add("hidden");
+      document.getElementById("card-message-view").classList.remove("hidden");
+      spawnPetals(12);
+    });
+
+    document.getElementById("close-modal-btn").addEventListener("click", closeCard);
+    document.getElementById("card-modal").addEventListener("click", (e) => {
+      if (e.target.id === "card-modal") closeCard();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => spawnPetals(10), 450);
+    });
+  </script>
+</body>
+</html>
